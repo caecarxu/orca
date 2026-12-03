@@ -1,0 +1,14 @@
+# 01 · 启动与会话恢复
+
+[打开 Draw.io 流程图](01-startup.drawio)
+
+**入口** 桌面启动或 Electron 无窗口服务启动。**结果** 桌面恢复上次的工作区与标签，服务模式向客户端提供运行时。
+
+| 阶段       | 发生什么                                                                                                                                               | 源码                                                                                                                                                                                                                                     |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 主进程预检 | 先做进程与实例预检。通过后登记已收到的打开请求，注册进程间通信（IPC）入口，等待 Electron 就绪。                                                        | [主进程入口](../../src/main/index.ts)                                                                                                                                                                                                    |
+| 装配运行时 | 确定当前用户配置档案并打开状态存储，再组合桌面核心，建立运行时及配套服务。运行时承接工作区、会话和终端等能力。                                         | [启动顺序](../../src/main/startup/main-process-ready.ts) · [打开状态存储](../../src/main/startup/main-process-ready-foundation.ts) · [装配桌面核心](../../src/main/core-desktop/desktop-core-composition.ts)                             |
+| 桌面分支   | 主窗口与运行时远程过程调用（RPC）服务可并行启动。窗口通过预加载脚本公开 `window.api`，随后挂载 React 应用。                                            | [窗口与服务启动](../../src/main/startup/runtime-startup/main-process-runtime-launch.ts) · [窗口加载](../../src/main/window/createMainWindow.ts) · [预加载接口](../../src/preload/index.ts) · [渲染入口](../../src/renderer/src/main.tsx) |
+| 界面恢复   | 读取设置、工作区目录和保存的会话，恢复标签、编辑器与浏览器状态。准备终端服务，尝试重连所需的 SSH，再恢复终端和本地原生聊天。完整恢复后才允许保存会话。 | [恢复顺序](../../src/renderer/src/app-shell/startup/use-app-startup-hydration.ts)                                                                                                                                                        |
+| 恢复失败   | 进入降级模式，保留磁盘上的会话快照。若故障发生在主进程初始化阶段，则进入启动错误处理并退出当前进程。                                                   | [降级恢复](../../src/renderer/src/startup/startup-degraded-recovery.ts) · [启动失败处理](../../src/main/index.ts)                                                                                                                        |
+| 无窗口分支 | Electron 服务模式先等终端提供程序就绪，恢复并发布会话图、注册 SSH 处理，再启动 RPC 服务并报告就绪。独立服务程序 `orcad` 有自己的启动入口。             | [Electron 服务模式](../../src/main/startup/runtime-startup/launch-serve-mode.ts) · [独立服务入口](../../src/main/orcad/main.ts)                                                                                                          |
