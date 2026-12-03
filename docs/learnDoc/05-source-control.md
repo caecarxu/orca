@@ -1,0 +1,13 @@
+# 05 · 查看改动、提交与发起评审
+
+[打开 Draw.io 流程图](05-source-control.drawio)
+
+**入口** 在 Git 工作区打开源代码管理面板。**结果** 变更可检查、暂存、提交，也可从分支操作推送或发起托管评审。
+
+| 阶段           | 发生什么                                                                                                                          | 源码                                                                                                                                                                                                                                                              |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 读取状态       | 按当前工作树所属主机读取 Git 状态，将文件显示在已暂存、未暂存、未跟踪等分组。面板可手动刷新，修改操作完成后也会刷新。             | [工作树上下文](../../src/renderer/src/components/right-sidebar/source-control/listing/use-worktree-context.ts) · [状态刷新](../../src/renderer/src/components/right-sidebar/source-control/sync/git-status-refresh.ts)                                            |
+| 查看差异       | 点击变更行，根据是否已暂存选取比较内容。冲突项打开冲突视图，符合条件的新增 Markdown 文件直接打开编辑器。                          | [打开变更条目](../../src/renderer/src/components/right-sidebar/source-control/listing/open-uncommitted-entry.ts)                                                                                                                                                  |
+| 暂存与提交     | 暂存或取消暂存会更新 Git 索引。提交要求说明非空、已有暂存内容且没有未解决冲突。提交成功后刷新状态、分支比较和历史。               | [更新暂存区](../../src/renderer/src/components/right-sidebar/source-control/commit/use-entry-mutations.ts) · [提交动作](../../src/renderer/src/components/right-sidebar/source-control/commit/use-commit-action.ts)                                               |
+| 推送或发起评审 | 分支状态决定是否提供推送、发布等动作。创建拉取请求或合并请求（PR / MR）前检查托管平台资格、分支状态和同步情况，再由对应平台创建。 | [分支远端操作](../../src/renderer/src/components/right-sidebar/source-control/sync/use-remote-action-runner.ts) · [创建评审](../../src/renderer/src/components/right-sidebar/source-control/review/use-hosted-review-creation.ts)                                 |
+| 主机路由       | 本机 Git 调用经预加载接口到主进程，远端经远程过程调用（RPC）交给工作树所属主机。托管评审创建也按仓库主机路由。                    | [Git 路由上下文](../../src/renderer/src/runtime/source-control/git/runtime-git-client-context.ts) · [本机 Git 接口](../../src/preload/api/source-control/git-bridge.ts) · [评审路由](../../src/renderer/src/store/slices/hosted-review/hosted-review-creation.ts) |

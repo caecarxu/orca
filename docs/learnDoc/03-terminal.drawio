@@ -1,0 +1,106 @@
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="flow" name="终端创建、交互与恢复">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="1200" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="终端创建、交互与恢复" style="html=0;whiteSpace=wrap;fontSize=16;fontColor=#172e49;strokeWidth=1.4;spacing=6;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=23;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="22" width="760" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="context" value="伪终端承载 Shell 等程序，终端面板显示输出。" style="html=0;whiteSpace=wrap;fontSize=16;fontColor=#172e49;strokeWidth=1.4;spacing=6;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#51647a;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="45" y="68" width="860" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="create" value="新建或打开终端面板" style="html=0;whiteSpace=wrap;fontSize=16;fontColor=#172e49;strokeWidth=1.4;spacing=6;rounded=1;arcSize=40;fillColor=#e8f5ec;strokeColor=#649272;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="436" y="121" width="248" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="prepare" value="等待启动目录与尺寸就绪" style="html=0;whiteSpace=wrap;fontSize=16;fontColor=#172e49;strokeWidth=1.4;spacing=6;rounded=1;arcSize=12;fillColor=#eaf2ff;strokeColor=#6b8fbd;" vertex="1" parent="1">
+          <mxGeometry x="430" y="204" width="260" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="choice" value="执行端可用？" style="html=0;whiteSpace=wrap;fontSize=16;fontColor=#172e49;strokeWidth=1.4;spacing=6;rhombus;fillColor=#fff4d9;strokeColor=#bb8a3f;" vertex="1" parent="1">
+          <mxGeometry x="481" y="287" width="158" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="pending" value="等待主机归属确认或 SSH 恢复" style="html=0;whiteSpace=wrap;fontSize=16;fontColor=#172e49;strokeWidth=1.4;spacing=6;rounded=1;arcSize=12;fillColor=#fff1ee;strokeColor=#b57667;" vertex="1" parent="1">
+          <mxGeometry x="783" y="300" width="283" height="59" as="geometry"/>
+        </mxCell>
+        <mxCell id="route" value="执行端是配对主机？" style="html=0;whiteSpace=wrap;fontSize=16;fontColor=#172e49;strokeWidth=1.4;spacing=6;rhombus;fillColor=#fff4d9;strokeColor=#bb8a3f;" vertex="1" parent="1">
+          <mxGeometry x="461" y="423" width="198" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="local" value="通过本机进程间通信连接" style="html=0;whiteSpace=wrap;fontSize=16;fontColor=#172e49;strokeWidth=1.4;spacing=6;rounded=1;arcSize=12;fillColor=#eaf2ff;strokeColor=#6b8fbd;" vertex="1" parent="1">
+          <mxGeometry x="220" y="554" width="260" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="remote" value="通过远程终端通道连接" style="html=0;whiteSpace=wrap;fontSize=16;fontColor=#172e49;strokeWidth=1.4;spacing=6;rounded=1;arcSize=12;fillColor=#eaf2ff;strokeColor=#6b8fbd;" vertex="1" parent="1">
+          <mxGeometry x="642" y="554" width="258" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="session" value="已有可重连会话？" style="html=0;whiteSpace=wrap;fontSize=16;fontColor=#172e49;strokeWidth=1.4;spacing=6;rhombus;fillColor=#fff4d9;strokeColor=#bb8a3f;" vertex="1" parent="1">
+          <mxGeometry x="474" y="673" width="172" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="attach" value="接入会话并回放已有输出" style="html=0;whiteSpace=wrap;fontSize=16;fontColor=#172e49;strokeWidth=1.4;spacing=6;rounded=1;arcSize=12;fillColor=#eaf2ff;strokeColor=#6b8fbd;" vertex="1" parent="1">
+          <mxGeometry x="220" y="817" width="260" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="spawn" value="在执行端新建伪终端" style="html=0;whiteSpace=wrap;fontSize=16;fontColor=#172e49;strokeWidth=1.4;spacing=6;rounded=1;arcSize=12;fillColor=#eaf2ff;strokeColor=#6b8fbd;" vertex="1" parent="1">
+          <mxGeometry x="642" y="817" width="258" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="active" value="终端会话已连接" style="html=0;whiteSpace=wrap;fontSize=16;fontColor=#172e49;strokeWidth=1.4;spacing=6;rounded=1;arcSize=40;fillColor=#e8f5ec;strokeColor=#649272;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="437" y="929" width="246" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="input" value="面板向伪终端发送输入" style="html=0;whiteSpace=wrap;fontSize=16;fontColor=#172e49;strokeWidth=1.4;spacing=6;rounded=1;arcSize=12;fillColor=#eaf2ff;strokeColor=#6b8fbd;" vertex="1" parent="1">
+          <mxGeometry x="65" y="1060" width="246" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="output" value="程序输出回传并渲染" style="html=0;whiteSpace=wrap;fontSize=16;fontColor=#172e49;strokeWidth=1.4;spacing=6;rounded=1;arcSize=12;fillColor=#eaf2ff;strokeColor=#6b8fbd;" vertex="1" parent="1">
+          <mxGeometry x="437" y="1060" width="246" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="save" value="保存会话绑定与滚屏记录" style="html=0;whiteSpace=wrap;fontSize=16;fontColor=#172e49;strokeWidth=1.4;spacing=6;rounded=1;arcSize=12;fillColor=#eaf2ff;strokeColor=#6b8fbd;" vertex="1" parent="1">
+          <mxGeometry x="808" y="1060" width="247" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeColor=#51647a;strokeWidth=1.5;fontColor=#344961;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="create" target="prepare">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeColor=#51647a;strokeWidth=1.5;fontColor=#344961;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="prepare" target="choice">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeColor=#51647a;strokeWidth=1.5;fontColor=#344961;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="choice" target="route">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeColor=#51647a;strokeWidth=1.5;fontColor=#344961;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="choice" target="pending">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" value="恢复后重新连接" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeColor=#51647a;strokeWidth=1.5;fontColor=#344961;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=1;entryY=0.5;" edge="1" parent="1" source="pending" target="prepare">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="924" y="230"/></Array><mxPoint x="0" y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeColor=#51647a;strokeWidth=1.5;fontColor=#344961;fontSize=13;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="route" target="local">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="350" y="468"/></Array><mxPoint x="0" y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-7" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeColor=#51647a;strokeWidth=1.5;fontColor=#344961;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="route" target="remote">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="771" y="468"/></Array><mxPoint x="0" y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeColor=#51647a;strokeWidth=1.5;fontColor=#344961;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.25;entryY=0;" edge="1" parent="1" source="local" target="session">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="350" y="641"/><mxPoint x="517" y="641"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeColor=#51647a;strokeWidth=1.5;fontColor=#344961;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.75;entryY=0;" edge="1" parent="1" source="remote" target="session">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="771" y="651"/><mxPoint x="603" y="651"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-10" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeColor=#51647a;strokeWidth=1.5;fontColor=#344961;fontSize=13;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="session" target="attach">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="350" y="716"/></Array><mxPoint x="-5" y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-11" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeColor=#51647a;strokeWidth=1.5;fontColor=#344961;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="session" target="spawn">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="771" y="716"/></Array><mxPoint x="5" y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeColor=#51647a;strokeWidth=1.5;fontColor=#344961;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.25;entryY=0;" edge="1" parent="1" source="attach" target="active">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="350" y="898"/><mxPoint x="498.5" y="898"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeColor=#51647a;strokeWidth=1.5;fontColor=#344961;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.75;entryY=0;" edge="1" parent="1" source="spawn" target="active">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="771" y="899"/><mxPoint x="621.5" y="899"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-14" value="用户输入" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeColor=#51647a;strokeWidth=1.5;fontColor=#344961;fontSize=13;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="active" target="input">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="188" y="955"/></Array><mxPoint x="0" y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-15" value="程序产生输出" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeColor=#51647a;strokeWidth=1.5;fontColor=#344961;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="active" target="output">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-2" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-16" value="停放或关窗" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeColor=#51647a;strokeWidth=1.5;fontColor=#344961;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="active" target="save">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="931" y="955"/></Array><mxPoint x="0" y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
